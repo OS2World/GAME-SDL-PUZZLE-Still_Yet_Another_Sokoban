@@ -5,7 +5,12 @@
 // http://www.scorpioncity.com/
 //---------------------------------------------------------------------------
 
-#include "SDL.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <SDL3/SDL.h>
+#include "sdl12_compat.h"
 #include "Sokoban.h"
 //#include "djButton.h"
 #include "djDesktop.h"
@@ -110,7 +115,7 @@ bool CSokoban::Initialize()
 	if (pSurface)
 	{
 		m_pSokobanHeader = SDL_DisplayFormat(pSurface);
-		SDL_FreeSurface(pSurface);
+		SDL_DestroySurface(pSurface);
 	}
 	
 	// Initialize levelset manager
@@ -154,7 +159,7 @@ bool CSokoban::Destroy()
 	djLog("CSokoban::Destroy()");
 	djDEL(m_pCurSet);
 	djDEL(m_pLevelManager);
-	if (m_pSokobanHeader) SDL_FreeSurface(m_pSokobanHeader);
+	if (m_pSokobanHeader) SDL_DestroySurface(m_pSokobanHeader);
 	m_pSokobanHeader = NULL;
 	ClearTileSets();
 	return true;
@@ -373,7 +378,7 @@ void CSokoban::Draw(SDL_Surface *pSurface, int nX, int nY)
 	CdjFont *pFont = g_pScreen->m_pFont8x13;
 
 	// Clear background (NOW DONE BY DESKTOP)
-	//djDrawFilledRect(pSurface, nX, nY, m_nW, m_nH, SDL_MapRGB(pSurface->format,0,0,0));
+	//djDrawFilledRect(pSurface, nX, nY, m_nW, m_nH, SDL_MapSurfaceRGB(pSurface,0,0,0));
 
 	// About box?
 	if (m_bShowingAbout)
@@ -460,7 +465,7 @@ void CSokoban::Draw(SDL_Surface *pSurface, int nX, int nY)
 			nOffsetY += nSpriteSize;
 		}
 
-		// DEBUG: djDrawRect(pSurface, 2+nX+iOffsetX + m_nTargetX*nSpriteSize, 2+nY+iOffsetY + m_nTargetY*nSpriteSize, nSpriteSize-4, nSpriteSize-4, SDL_MapRGB(pSurface->format, 255,120,255));
+		// DEBUG: djDrawRect(pSurface, 2+nX+iOffsetX + m_nTargetX*nSpriteSize, 2+nY+iOffsetY + m_nTargetY*nSpriteSize, nSpriteSize-4, nSpriteSize-4, SDL_MapSurfaceRGB(pSurface, 255,120,255));
 
 		// Draw mouse select box thingy
 		if (!m_bWon && m_bMouseInside
@@ -471,7 +476,7 @@ void CSokoban::Draw(SDL_Surface *pSurface, int nX, int nY)
 			if (m_nCrateX!=-1 && m_nCrateY!=-1)
 			{
 				// Show *selected* crate always if we have one selected
-				djDrawRect(pSurface, nX+iOffsetX + m_nCrateX*nSpriteSize, nY+iOffsetY + m_nCrateY*nSpriteSize, nSpriteSize, nSpriteSize, SDL_MapRGB(pSurface->format, 120,120,255));
+				djDrawRect(pSurface, nX+iOffsetX + m_nCrateX*nSpriteSize, nY+iOffsetY + m_nCrateY*nSpriteSize, nSpriteSize, nSpriteSize, SDL_MapSurfaceRGB(pSurface, 120,120,255));
 			}
 			else
 			{
@@ -486,7 +491,7 @@ void CSokoban::Draw(SDL_Surface *pSurface, int nX, int nY)
 					{
 						// Show *highlighted* crate only when mouse over it and it's next to hero
 						if (m_nCrateX==-1 && m_nCrateY==-1)
-							djDrawRect(pSurface, nX+iOffsetX + nBlockX*nSpriteSize, nY+iOffsetY + nBlockY*nSpriteSize, nSpriteSize, nSpriteSize, SDL_MapRGB(pSurface->format, 70,70,200));
+							djDrawRect(pSurface, nX+iOffsetX + nBlockX*nSpriteSize, nY+iOffsetY + nBlockY*nSpriteSize, nSpriteSize, nSpriteSize, SDL_MapSurfaceRGB(pSurface, 70,70,200));
 					}
 				}
 			}
@@ -515,16 +520,16 @@ void CSokoban::Draw(SDL_Surface *pSurface, int nX, int nY)
 							m_aAutoPath[i].dx!=0 ? nSpriteSize+1 : 2,
 							m_aAutoPath[i].dy!=0 ? nSpriteSize+1 : 2,
 							m_bBusyFollowingAutoPath ?
-							SDL_MapRGB(pSurface->format, djMIN(255, 100+i*25), 255, djMIN(255, 60+i*10))
+							SDL_MapSurfaceRGB(pSurface, djMIN(255, 100+i*25), 255, djMIN(255, 60+i*10))
 							:
-						SDL_MapRGB(pSurface->format, 0, 20, 0));
+						SDL_MapSurfaceRGB(pSurface, 0, 20, 0));
 					}
 				}
 			}
 			else
 			{
 				// Show green rectangle at mouse, indicating user can click to move hero there.
-				djDrawRect(pSurface, nX+iOffsetX + m_nTargetX*nSpriteSize, nY+iOffsetY + m_nTargetY*nSpriteSize, nSpriteSize, nSpriteSize, SDL_MapRGB(pSurface->format, 80, 255,80));
+				djDrawRect(pSurface, nX+iOffsetX + m_nTargetX*nSpriteSize, nY+iOffsetY + m_nTargetY*nSpriteSize, nSpriteSize, nSpriteSize, SDL_MapSurfaceRGB(pSurface, 80, 255,80));
 			}
 		}
 		
@@ -537,7 +542,7 @@ void CSokoban::Draw(SDL_Surface *pSurface, int nX, int nY)
 		djBlit(pSurface, m_pSokobanHeader, nX + m_nW - 140, nY);
 
 	// Gray 'divider' separating game area and stuff on right
-	djDrawFilledRect(pSurface, nX + m_nW - 140, nY, 1, m_nH, SDL_MapRGB(pSurface->format, 60,60,60));
+	djDrawFilledRect(pSurface, nX + m_nW - 140, nY, 1, m_nH, SDL_MapSurfaceRGB(pSurface, 60,60,60));
 
 	// Help
 	int nDY = pFont->GetH();
@@ -556,9 +561,9 @@ void CSokoban::Draw(SDL_Surface *pSurface, int nX, int nY)
 
 	// Draw level/score info
 	int nStatusBarHeight = nDY + 10;
-	djDrawFilledRect(pSurface, nX, nY+m_nH-nStatusBarHeight  , m_nW, 1, SDL_MapRGB(pSurface->format, 182,182,182));
-	djDrawFilledRect(pSurface, nX, nY+m_nH-nStatusBarHeight+1, m_nW, 1, SDL_MapRGB(pSurface->format, 162,162,162));
-	djDrawFilledRect(pSurface, nX, nY+m_nH-nStatusBarHeight+2, m_nW, nStatusBarHeight-2, SDL_MapRGB(pSurface->format, 110,110,110));
+	djDrawFilledRect(pSurface, nX, nY+m_nH-nStatusBarHeight  , m_nW, 1, SDL_MapSurfaceRGB(pSurface, 182,182,182));
+	djDrawFilledRect(pSurface, nX, nY+m_nH-nStatusBarHeight+1, m_nW, 1, SDL_MapSurfaceRGB(pSurface, 162,162,162));
+	djDrawFilledRect(pSurface, nX, nY+m_nH-nStatusBarHeight+2, m_nW, nStatusBarHeight-2, SDL_MapSurfaceRGB(pSurface, 110,110,110));
 	char sbuf[1024];
 	if (m_pCurSet!=NULL)
 	{
@@ -823,7 +828,7 @@ void CSokoban::SetShowingAbout(bool b)
 		if (pSurface)
 		{
 			m_pAbout = SDL_DisplayFormat(pSurface);
-			SDL_FreeSurface(pSurface);
+			SDL_DestroySurface(pSurface);
 			m_bShowingAbout = true;
 		}
 	}
@@ -931,15 +936,15 @@ void CSokoban::TryMove(int dx, int dy)
 
 bool CSokoban::OnEvent(SDL_Event &Event, SDLMod ModState)
 {
-	if (Event.type == SDL_KEYDOWN)
+	if (Event.type == SDL_EVENT_KEY_DOWN)
 	{
-		if (Event.key.type == SDL_KEYDOWN)
+		if (Event.key.type == SDL_EVENT_KEY_DOWN)
 		{
 			if (m_bShowingAbout)
 			{
-				switch (Event.key.keysym.sym)
+				switch (Event.key.key)
 				{
-				case SDLK_a:
+				case SDLK_A:
 					SetShowingAbout(false);
 					return true;
 				case SDLK_SPACE:
@@ -953,7 +958,7 @@ bool CSokoban::OnEvent(SDL_Event &Event, SDLMod ModState)
 			}
 			else
 			{
-				switch (Event.key.keysym.sym)
+				switch (Event.key.key)
 				{
 				case SDLK_UP: if (!m_bBusyFollowingAutoPath) TryMove(0, -1); return true;
 				case SDLK_DOWN: if (!m_bBusyFollowingAutoPath) TryMove(0, 1); return true;
@@ -961,19 +966,19 @@ bool CSokoban::OnEvent(SDL_Event &Event, SDLMod ModState)
 				case SDLK_RIGHT: if (!m_bBusyFollowingAutoPath) TryMove(1, 0); return true;
 					
 					// cheat key
-				case SDLK_m: m_bWon = true; m_bGotMouseClick = true; return true;
-				case SDLK_n: if (m_iCurLev>0) SetLevel(m_iCurLev-1); return true;
+				case SDLK_M: m_bWon = true; m_bGotMouseClick = true; return true;
+				case SDLK_N: if (m_iCurLev>0) SetLevel(m_iCurLev-1); return true;
 					
 					// reset level
-				case SDLK_r: SetLevel(m_iCurLev); return true;
+				case SDLK_R: SetLevel(m_iCurLev); return true;
 					// undo
-				case SDLK_u: UndoMove(); return true;
-				case SDLK_s:
+				case SDLK_U: UndoMove(); return true;
+				case SDLK_S:
 					m_bShadows = !m_bShadows;
 					g_Settings.SetSettingBool(SETTING_SHADOWS, m_bShadows);
 					return true;
 					
-				case SDLK_a:
+				case SDLK_A:
 					SetShowingAbout(true);
 					return true;
 					
@@ -1161,8 +1166,8 @@ void CSokoban::ClearTileSets()
 
 void CSokoban::STileSet::Destroy()
 {
-	if (pSprites) SDL_FreeSurface(pSprites);
-	if (pBorders) SDL_FreeSurface(pBorders);
+	if (pSprites) SDL_DestroySurface(pSprites);
+	if (pBorders) SDL_DestroySurface(pBorders);
 	pSprites = NULL;
 	pBorders = NULL;
 	nW = 0;
@@ -1214,9 +1219,9 @@ bool CSokoban::STileSet::Load(const char *szDirectory, int nSize)
 		return false;
 	}
 	// Set transparency for sprites
-	SDL_SetColorKey(pSurface, SDL_SRCCOLORKEY|SDL_RLEACCEL, SDL_MapRGB(pSurface->format, 0, 255, 0));
+	SDL_SetSurfaceColorKey(pSurface, SDL_SRCCOLORKEY|SDL_RLEACCEL, SDL_MapSurfaceRGB(pSurface, 0, 255, 0));
 	pSprites = SDL_DisplayFormat(pSurface);
-	SDL_FreeSurface(pSurface);
+	SDL_DestroySurface(pSurface);
 	
 	// Load borders
 	sprintf(str, "%sborders%d.bmp", strbase, nSize);
@@ -1227,7 +1232,7 @@ bool CSokoban::STileSet::Load(const char *szDirectory, int nSize)
 		return false;
 	}
 	pBorders = SDL_DisplayFormat(pSurface);
-	SDL_FreeSurface(pSurface);
+	SDL_DestroySurface(pSurface);
 
 	return true;
 }

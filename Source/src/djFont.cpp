@@ -22,7 +22,7 @@ CdjFont::~CdjFont()
 
 void CdjFont::Destroy()
 {
-	if (m_pFontSurface) SDL_FreeSurface(m_pFontSurface);
+	if (m_pFontSurface) SDL_DestroySurface(m_pFontSurface);
 	m_pFontSurface = NULL;
 	m_nW = 0;
 	m_nH = 0;
@@ -34,9 +34,9 @@ bool CdjFont::LoadFont(const char *szTextureFilename, int nW, int nH)
 	SDL_Surface *pSurface = SDL_LoadBMP(szTextureFilename);
 	if (pSurface!=NULL)
 	{
-		SDL_SetColorKey(pSurface, SDL_SRCCOLORKEY|SDL_RLEACCEL, SDL_MapRGB(pSurface->format, 255, 0, 255));
+		SDL_SetSurfaceColorKey(pSurface, SDL_SRCCOLORKEY|SDL_RLEACCEL, SDL_MapSurfaceRGB(pSurface, 255, 0, 255));
 		m_pFontSurface = SDL_DisplayFormat(pSurface);
-		SDL_FreeSurface(pSurface);
+		SDL_DestroySurface(pSurface);
 	}
 
 	m_nW = nW;

@@ -74,18 +74,18 @@ void djDrawRect(SDL_Surface *pDest, int x, int y, int w, int h, UINT uColour)
 {
 	SDL_Rect Rect;
 	SDL_SETRECT(Rect, x, y, w, 1);
-	SDL_FillRect(pDest, &Rect, uColour);
+	SDL_FillSurfaceRect(pDest, &Rect, uColour);
 	SDL_SETRECT(Rect, x, y, 1, h);
-	SDL_FillRect(pDest, &Rect, uColour);
+	SDL_FillSurfaceRect(pDest, &Rect, uColour);
 	SDL_SETRECT(Rect, x+w-1, y, 1, h);
-	SDL_FillRect(pDest, &Rect, uColour);
+	SDL_FillSurfaceRect(pDest, &Rect, uColour);
 	SDL_SETRECT(Rect, x, y+h-1, w, 1);
-	SDL_FillRect(pDest, &Rect, uColour);
+	SDL_FillSurfaceRect(pDest, &Rect, uColour);
 }
 
 void djDrawFilledRect(SDL_Surface *pDest, int x, int y, int w, int h, UINT uColour)
 {
 	SDL_Rect Rect;
 	SDL_SETRECT(Rect, x, y, w, h);
-	SDL_FillRect(pDest, &Rect, uColour);
+	SDL_FillSurfaceRect(pDest, &Rect, uColour);
 }

@@ -202,13 +202,13 @@ void CdjWindow::Draw(SDL_Surface *pSurface, int nX, int nY)
 {
 	// Border
 	//if (BORDERWIDTH>1)
-	//	djDrawRect(pSurface, nX+BORDERWIDTH, nY+BORDERWIDTH, m_nW-TWOBORDERWIDTH, m_nH-TWOBORDERWIDTH, SDL_MapRGB(pSurface->format, 192,192,192));
-	//djDrawRect(pSurface, nX, nY, 1, m_nH, SDL_MapRGB(pSurface->format, 255,255,255));
-	//djDrawRect(pSurface, nX, nY, m_nW, 1, SDL_MapRGB(pSurface->format, 255,255,255));
-	djDrawRect(pSurface, nX, nY, m_nW, m_nH, SDL_MapRGB(pSurface->format, 200,200,200));
+	//	djDrawRect(pSurface, nX+BORDERWIDTH, nY+BORDERWIDTH, m_nW-TWOBORDERWIDTH, m_nH-TWOBORDERWIDTH, SDL_MapSurfaceRGB(pSurface, 192,192,192));
+	//djDrawRect(pSurface, nX, nY, 1, m_nH, SDL_MapSurfaceRGB(pSurface, 255,255,255));
+	//djDrawRect(pSurface, nX, nY, m_nW, 1, SDL_MapSurfaceRGB(pSurface, 255,255,255));
+	djDrawRect(pSurface, nX, nY, m_nW, m_nH, SDL_MapSurfaceRGB(pSurface, 200,200,200));
 
 	// Title bar
-	djDrawFilledRect(pSurface, nX+BORDERWIDTH, nY+BORDERWIDTH, m_nW-TWOBORDERWIDTH, TITLEBARHEIGHT, SDL_MapRGB(pSurface->format, 0,0,128));
+	djDrawFilledRect(pSurface, nX+BORDERWIDTH, nY+BORDERWIDTH, m_nW-TWOBORDERWIDTH, TITLEBARHEIGHT, SDL_MapSurfaceRGB(pSurface, 0,0,128));
 
 	if (m_szName)
 	{

@@ -37,9 +37,9 @@ void CdjButton::Draw(SDL_Surface *pSurface, int nX, int nY)
 {
 	switch (m_nState)
 	{
-	case 0: djDrawRect(pSurface, nX, nY, m_nW, m_nH, SDL_MapRGB(pSurface->format,80,80,80)); break;
-	case 1: djDrawRect(pSurface, nX, nY, m_nW, m_nH, SDL_MapRGB(pSurface->format,192,192,192)); break;
-	case 2: djDrawRect(pSurface, nX, nY, m_nW, m_nH, SDL_MapRGB(pSurface->format,255,255,255)); break;
+	case 0: djDrawRect(pSurface, nX, nY, m_nW, m_nH, SDL_MapSurfaceRGB(pSurface,80,80,80)); break;
+	case 1: djDrawRect(pSurface, nX, nY, m_nW, m_nH, SDL_MapSurfaceRGB(pSurface,192,192,192)); break;
+	case 2: djDrawRect(pSurface, nX, nY, m_nW, m_nH, SDL_MapSurfaceRGB(pSurface,255,255,255)); break;
 	}
 
 	//*

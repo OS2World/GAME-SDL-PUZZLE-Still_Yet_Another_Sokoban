@@ -1,32 +1,26 @@
-#
-# Makefile for syasokoban
-# Copyright (c) David Joffe, 2001-2003
-#
+# Makefile.os2 -- Still Yet Another Sokoban for ArcaOS/OS2 with SDL3
+SHELL    = sh
+CC       = gcc
+CXX      = g++
+SDL3DIR ?= ../../../LIBs/LIB-SDL3
+CFLAGS   = -include string.h -include stdlib.h -include stdio.h -O2 -Wall -fpermissive -Wno-write-strings -mstackrealign -Isrc -I$(SDL3DIR)/sdl3/include
+LDFLAGS  = -Zomf -Zhigh-mem -Zmap
 
+OBJS = $(patsubst %.cpp,%.obj,$(wildcard src/*.cpp)) src/sdl12_compat.obj
 
-CPP=gcc
-BIN=syasokoban.exe
-CFLAGS=  -Wall -ID:/Develope/gcc/v3.3.5_GA2/usr/include
+all: syasokoban.exe dlls
 
-OBJFILES=src/djFont.o src/Games.o src/GameRegistry.o src/djUtils.o src/Sokoban.o src/Game.o src/djMenu.o src/Main.o src/djButton.o src/djItem.o src/djDesktop.o src/djGraph.o src/djSettings.o
+dlls:
+	cp $(SDL3DIR)/sdl3.dll .
 
-LIBS= -lstdc++ -lsdlmixer -lsdl -Zexe -lm
+syasokoban.exe: $(OBJS) syasokoban.def
+	$(CXX) $(LDFLAGS) -o $@ $(OBJS) $(SDL3DIR)/package/out/sdl3.a -lm syasokoban.def
 
+%.obj: %.cpp
+	$(CXX) $(CFLAGS) -c -o $@ $<
 
-default: syasokoban
-
-syasokoban: $(OBJFILES)
-	$(CPP) -o $(BIN) $(OBJFILES) $(LIBS)
+src/sdl12_compat.obj: src/sdl12_compat.c src/sdl12_compat.h
+	$(CC) -O2 -Wall -mstackrealign -Isrc -I$(SDL3DIR)/sdl3/include -c -o $@ $<
 
 clean:
-	rm -f $(BIN) $(OBJFILES) *~ core #*
-
-install:
-	cp $(BIN) /usr/local/bin
-
-%.o: %.c
-	$(CPP) $(CFLAGS) -c $< -o $@
-
-%.o: %.cpp
-	$(CPP) $(CFLAGS) -c $< -o $@
-
+	rm -f $(OBJS) syasokoban.exe syasokoban.map

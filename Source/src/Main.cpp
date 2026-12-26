@@ -66,7 +66,7 @@ int main(int, char**)
 	strcat(szConfigFile, CONFIG_FILE);
 	
 	// Initialize SDL
-	if (SDL_Init(SDL_INIT_VIDEO) < 0)
+	if (!SDL_Init(SDL_INIT_VIDEO))
 	{
 		char *szRet = SDL_GetError();
 		printf("SDL Initialization failed (%s)\n", szRet);
@@ -132,7 +132,7 @@ int main(int, char**)
 	// Save setings
 	g_Settings.SaveSettings(szConfigFile);
 
-	//if (pIcon) SDL_FreeSurface(pIcon);
+	//if (pIcon) SDL_DestroySurface(pIcon);
 
 	// Shut down SDL
 	SDL_Quit();
